@@ -11,11 +11,9 @@ interface SavedGame {
   screen: 'setup' | 'play' | 'results';
   players: Player[];
   hole: number;
-  holePars?: number[];
 }
 
 const STORAGE_KEY = 'greenway-mini-golf-game';
-const HOLE_PARS = [2, 3, 2, 3, 2, 3];
 
 @Component({
   selector: 'app-root',
@@ -28,16 +26,16 @@ export class AppComponent {
   screen: SavedGame['screen'] = 'setup';
   players: Player[] = [this.newPlayer(1), this.newPlayer(2)];
   hole = 0;
-  holePars = [HOLE_PARS[0]];
   nextId = 3;
 
   constructor() {
     this.restoreGame();
   }
 
-  get par(): number { return this.holePars[this.hole] ?? this.defaultPar(this.hole); }
-  get completedHoles(): number { return this.screen === 'results' ? this.holePars.length : this.hole; }
-  get totalPar(): number { return this.holePars.slice(0, this.completedHoles).reduce((sum, value) => sum + value, 0); }
+  get completedHoles(): number {
+    return this.screen === 'results' ? Math.max(this.hole + 1, ...this.players.map(player => player.scores.length)) : this.hole;
+  }
+  get completedHoleNumbers(): number[] { return Array.from({ length: this.completedHoles }, (_, index) => index); }
   get canStartGame(): boolean { return this.players.some(player => player.name.trim().length > 0); }
   get sortedPlayers(): Player[] {
     return [...this.players].sort((a, b) => this.total(a) - this.total(b));
@@ -59,44 +57,29 @@ export class AppComponent {
     const cleaned = this.players.map(player => ({ ...player, name: player.name.trim() }))
       .filter(player => player.name.length > 0);
     if (!cleaned.length) return;
-    this.players = cleaned.map(player => ({ ...player, scores: [] }));
+    this.players = cleaned.map(player => ({ ...player, scores: [0] }));
     this.hole = 0;
-    this.holePars = [this.defaultPar(0)];
     this.screen = 'play';
     this.saveGame();
   }
 
   changeScore(player: Player, amount: number): void {
-    const score = player.scores[this.hole] || this.par;
+    const score = this.scoreFor(player);
     player.scores[this.hole] = Math.max(1, score + amount);
     this.saveGame();
   }
 
   scoreFor(player: Player): number {
-    return player.scores[this.hole] || this.par;
-  }
-
-  changePar(amount: number): void {
-    this.holePars[this.hole] = Math.max(1, this.par + amount);
-    this.saveGame();
+    return player.scores[this.hole] ?? 0;
   }
 
   goToHole(offset: number): void {
-    this.players.forEach(player => {
-      if (!player.scores[this.hole]) player.scores[this.hole] = this.par;
-    });
     this.hole = Math.max(0, this.hole + offset);
-    while (this.holePars.length <= this.hole) this.holePars.push(this.defaultPar(this.holePars.length));
+    if (offset > 0) this.players.forEach(player => player.scores[this.hole] = 0);
     this.saveGame();
   }
 
   finishGame(): void {
-    while (this.holePars.length <= this.hole) this.holePars.push(this.defaultPar(this.holePars.length));
-    this.players.forEach(player => {
-      for (let i = 0; i < this.holePars.length; i++) {
-        if (!player.scores[i]) player.scores[i] = this.holePars[i];
-      }
-    });
     this.screen = 'results';
     this.saveGame();
   }
@@ -113,18 +96,15 @@ export class AppComponent {
   newGame(): void {
     this.screen = 'setup';
     this.hole = 0;
-    this.holePars = [this.defaultPar(0)];
     this.players = [this.newPlayer(this.nextId++), this.newPlayer(this.nextId++)];
     this.saveGame();
   }
 
   private newPlayer(id: number): Player { return { id, name: '', scores: [] }; }
 
-  private defaultPar(hole: number): number { return HOLE_PARS[hole % HOLE_PARS.length]; }
-
   saveGame(): void {
     try {
-      sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ screen: this.screen, players: this.players, hole: this.hole, holePars: this.holePars }));
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ screen: this.screen, players: this.players, hole: this.hole }));
     } catch { /* Storage may be unavailable in private browsing. */ }
   }
 
@@ -136,23 +116,17 @@ export class AppComponent {
       if (!['setup', 'play', 'results'].includes(saved.screen) || !Array.isArray(saved.players) || saved.players.length < 1 || saved.players.length > 8) return;
       this.screen = saved.screen;
       const restoredHole = Number.isFinite(saved.hole) ? Math.max(0, Math.floor(saved.hole)) : 0;
-      const savedHole = saved.screen === 'results' && !Array.isArray(saved.holePars) ? HOLE_PARS.length - 1 : restoredHole;
       const savedScores = saved.players.map(player => Array.isArray(player.scores) ? player.scores : []);
-      const storedPars = Array.isArray(saved.holePars) ? saved.holePars : null;
-      const holeCount = Math.max(storedPars?.length ?? HOLE_PARS.length, savedHole + 1, ...savedScores.map(scores => scores.length));
-      this.holePars = Array.from({ length: holeCount }, (_, hole) => {
-        const par = Number(storedPars?.[hole]);
-        return Number.isFinite(par) && par >= 1 ? Math.floor(par) : this.defaultPar(hole);
-      });
+      const holeCount = Math.max(restoredHole + 1, ...savedScores.map(scores => scores.length));
       this.players = saved.players.map((player, index) => ({
         id: Number.isFinite(player.id) ? player.id : index + 1,
         name: typeof player.name === 'string' ? player.name : '',
         scores: Array.from({ length: holeCount }, (_, hole) => {
           const score = Number(savedScores[index][hole]);
-          return Number.isFinite(score) && score >= 1 ? Math.floor(score) : 0;
+          return Number.isFinite(score) && score >= 0 ? Math.floor(score) : 0;
         })
       }));
-      this.hole = Math.min(holeCount - 1, savedHole);
+      this.hole = Math.min(holeCount - 1, restoredHole);
       this.nextId = Math.max(0, ...this.players.map(player => player.id)) + 1;
     } catch { /* Ignore invalid or unavailable saved state. */ }
   }
