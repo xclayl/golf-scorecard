@@ -21,32 +21,39 @@
           }
         </div>
         <button class="add-player" type="button" (click)="addPlayer()" [disabled]="players.length >= 8"><span>＋</span> Add another player</button>
-        <div class="course-note"><div class="course-icon">⛳</div><div><strong>6 holes. One champion.</strong><span>A quick, friendly round. Lowest score takes it!</span></div><span class="course-meta">6 HOLES <i>·</i> PAR 15</span></div>
+        <div class="course-note"><div class="course-icon">⛳</div><div><strong>Play as many holes as you like.</strong><span>Set the Par for each hole and finish your round whenever you're ready.</span></div><span class="course-meta">NO HOLE LIMIT</span></div>
         <button class="primary-button start-button" type="button" (click)="startGame()" [disabled]="!canStartGame">Start the game <span aria-hidden="true">→</span></button>
       </div>
     }
 
     @if (screen === 'play') {
       <div class="round-topline"><div class="step-label"><span class="step-dot">02</span> THE ROUND</div><button class="text-button" type="button" (click)="viewResults()">View results <span aria-hidden="true">↗</span></button></div>
-      <div class="hole-title"><div><div class="hole-kicker">YOUR SCORECARD</div><h2>Hole <span>{{ hole + 1 }}</span><small>of 6</small></h2></div><div class="hole-progress"><div class="progress-track"><span [style.width.%]="((hole + 1) / 6) * 100"></span></div><span>{{ hole + 1 }} / 6</span></div></div>
-      <div class="panel score-panel"><div class="par-strip"><span>HOLE {{ hole + 1 }}</span><span class="par-badge">PAR <strong>{{ par }}</strong></span><span>{{ players.length }} PLAYERS</span></div>
+      <div class="hole-title"><div><div class="hole-kicker">YOUR SCORECARD</div><h2>Hole <span>{{ hole + 1 }}</span></h2></div><div class="hole-progress">PLAY AS MANY HOLES AS YOU LIKE</div></div>
+      <div class="panel score-panel"><div class="par-strip"><span>HOLE {{ hole + 1 }}</span><span class="par-badge">PAR <button class="par-step" type="button" (click)="changePar(-1)" [disabled]="par <= 1" aria-label="Lower hole par">−</button><strong>{{ par }}</strong><button class="par-step" type="button" (click)="changePar(1)" aria-label="Raise hole par">+</button></span><span>{{ players.length }} PLAYERS</span></div>
         @for (player of players; track player.id; let i = $index) {
           <div class="score-row"><div class="score-player"><span class="avatar" [class]="'avatar avatar-' + (i % 5)">{{ player.name.charAt(0).toUpperCase() }}</span><div><strong>{{ player.name }}</strong><span>Player {{ i + 1 }}</span></div></div><div class="score-controls"><button type="button" class="score-step" (click)="changeScore(player, -1)" [disabled]="scoreFor(player) <= 1" [attr.aria-label]="'Lower ' + player.name + ' score'">−</button><output class="score-value" [attr.aria-label]="player.name + ' score: ' + scoreFor(player)">{{ scoreFor(player) }}</output><button type="button" class="score-step" (click)="changeScore(player, 1)" [attr.aria-label]="'Raise ' + player.name + ' score'">+</button></div></div>
         }
         <div class="score-footer"><span>Tap <b>−</b> or <b>+</b> to adjust strokes</span><span>LOWER IS BETTER</span></div>
       </div>
-      <div class="round-actions"><button class="secondary-button" type="button" (click)="viewResults()"><span aria-hidden="true">▤</span> View results</button><button class="primary-button next-button" type="button" (click)="hole === 5 ? finishGame() : goToHole(1)">{{ hole === 5 ? 'Finish game' : 'Next hole' }} <span aria-hidden="true">→</span></button></div>
+      <div class="round-actions"><button class="secondary-button" type="button" (click)="finishGame()"><span aria-hidden="true">▤</span> Finish round</button><button class="primary-button next-button" type="button" (click)="goToHole(1)">Next hole <span aria-hidden="true">→</span></button></div>
       @if (hole > 0) { <button class="back-link" type="button" (click)="goToHole(-1)">← Back to hole {{ hole }}</button> }
     }
 
     @if (screen === 'results') {
-      <div class="results-heading"><div class="step-label"><span class="step-dot">03</span> THE FINAL SCORE</div><div class="trophy">🏆</div><h2>And the winner is...</h2><p>What a round! Here's how everyone finished.</p></div>
-      <div class="panel results-panel"><div class="results-caption"><span>FINAL LEADERBOARD</span><span>6 HOLES <i>·</i> PAR 15</span></div>
-        @for (player of sortedPlayers; track player.id; let i = $index) {
-          <div class="result-row" [class.winner-row]="i === 0"><span class="place">{{ i === 0 ? '01' : (i + 1).toString().padStart(2, '0') }}</span><span class="avatar" [class]="'avatar avatar-' + (players.indexOf(player) % 5)">{{ player.name.charAt(0).toUpperCase() }}</span><div class="result-player"><strong>{{ player.name }}</strong><span>{{ scoreLabel(player) }}</span></div><div class="result-score"><strong>{{ total(player) }}</strong><span>STROKES</span></div>@if (i === 0) { <span class="winner-tag">WINNER</span> }
-          </div>
-        }
-        <div class="results-footer"><span>Nice playing, everyone!</span><span>Scores saved for this session</span></div>
+      <div class="results-heading"><div class="step-label"><span class="step-dot">03</span> THE FINAL SCORE</div><div class="trophy">🏆</div><h2>{{ sortedPlayers[0].name }} wins!</h2><p>What a round! Here's how everyone finished.</p></div>
+      <div class="panel results-panel"><div class="results-caption"><span>HOLE-BY-HOLE SCORECARD</span><span>{{ completedHoles }} HOLES <i>·</i> TOTAL PAR {{ totalPar }}</span></div>
+        <div class="scorecard-scroll" role="region" aria-label="Final hole-by-hole scorecard" tabindex="0">
+          <table class="scorecard-table">
+            <thead><tr><th scope="col">HOLE</th><th scope="col">PAR</th>@for (player of players; track player.id) { <th scope="col">{{ player.name }}</th> }</tr></thead>
+            <tbody>
+              @for (holePar of holePars.slice(0, completedHoles); track $index; let i = $index) {
+                <tr><th scope="row">Hole {{ i + 1 }}</th><td>{{ holePar }}</td>@for (player of players; track player.id) { <td>{{ player.scores[i] || holePar }}</td> }</tr>
+              }
+            </tbody>
+            <tfoot><tr><th scope="row">TOTAL</th><td>{{ totalPar }}</td>@for (player of players; track player.id) { <td>{{ total(player) }}</td> }</tr></tfoot>
+          </table>
+        </div>
+        <div class="results-footer"><span>Lowest total wins. Nice playing, everyone!</span><span>Scores saved for this session</span></div>
       </div>
       <button class="primary-button new-game-button" type="button" (click)="newGame()"><span aria-hidden="true">↻</span> Start a new game</button>
     }

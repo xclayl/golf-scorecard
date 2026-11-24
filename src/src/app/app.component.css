@@ -1,0 +1,96 @@
+.par-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.par-step {
+  display: grid;
+  place-items: center;
+  width: 23px;
+  height: 23px;
+  border: 1px solid #d6e5d4;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--green);
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.par-step:disabled {
+  cursor: default;
+  opacity: .45;
+}
+
+.scorecard-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scorecard-table {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.scorecard-table th,
+.scorecard-table td {
+  padding: 13px 18px;
+  border-bottom: 1px solid #edf0ed;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.scorecard-table thead th {
+  background: #fafbf9;
+  color: #829087;
+  font-size: 9px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.scorecard-table thead th:first-child,
+.scorecard-table tbody th,
+.scorecard-table tfoot th {
+  text-align: left;
+}
+
+.scorecard-table tbody th {
+  color: #526459;
+  font-weight: 600;
+}
+
+.scorecard-table tfoot th,
+.scorecard-table tfoot td {
+  border-bottom: 0;
+  background: #eff6ec;
+  color: #164f35;
+  font-weight: 800;
+}
+
+.scorecard-table tfoot th {
+  letter-spacing: .08em;
+}
+
+@media (max-width: 600px) {
+  .hole-progress {
+    max-width: 130px;
+    text-align: right;
+    line-height: 1.5;
+  }
+
+  .course-note {
+    flex-wrap: wrap;
+  }
+
+  .course-meta {
+    margin-left: 48px;
+  }
+
+  .scorecard-table th,
+  .scorecard-table td {
+    padding: 12px 14px;
+  }
+}
