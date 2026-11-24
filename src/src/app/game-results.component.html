@@ -1,16 +1,37 @@
-<div class="results-heading"><div class="step-label"><span class="step-dot">03</span> THE FINAL SCORE</div><div class="trophy">🏆</div><h2>{{ game.sortedPlayers[0].name }} wins!</h2><p>What a round! Here's how everyone finished.</p></div>
-<div class="panel results-panel"><div class="results-caption"><span>HOLE-BY-HOLE SCORECARD</span><span>{{ game.completedHoles }} HOLES</span></div>
-  <div class="scorecard-scroll" role="region" aria-label="Final hole-by-hole scorecard" tabindex="0">
-    <table class="scorecard-table">
-      <thead><tr><th scope="col">HOLE</th>@for (player of game.players; track player.id) { <th scope="col">{{ player.name }}</th> }</tr></thead>
-      <tbody>
-        @for (holeNumber of game.completedHoleNumbers; track holeNumber) {
-          <tr><th scope="row">Hole {{ holeNumber + 1 }}</th>@for (player of game.players; track player.id) { <td>{{ player.scores[holeNumber] || '-' }}</td> }</tr>
-        }
-      </tbody>
-      <tfoot><tr><th scope="row">TOTAL</th>@for (player of game.players; track player.id) { <td>{{ game.total(player) }}</td> }</tr></tfoot>
-    </table>
-  </div>
-  <div class="results-footer"><span>Lowest total wins. Nice playing, everyone!</span><span>Scores saved for this session</span></div>
+<div class="results-heading">
+    <div class="step-label"><span class="step-dot">03</span> THE FINAL SCORE</div>
+    <div class="trophy">🏆</div>
+    <h2>{{ game.sortedPlayers[0].name }} wins!</h2>
+    <p>What a round! Here's how everyone finished.</p></div>
+<div class="panel results-panel">
+    <div class="results-caption"><span>HOLE-BY-HOLE SCORECARD</span><span>{{ game.completedHoles }} HOLES</span></div>
+    <div class="scorecard-scroll" role="region" aria-label="Final hole-by-hole scorecard" tabindex="0">
+        <table class="scorecard-table">
+            <thead>
+            <tr>
+                <th scope="col">HOLE</th>@for (player of game.players; track player.id) {
+                <th scope="col">{{ player.name }}</th>
+            }</tr>
+            </thead>
+            <tbody>
+                @for (holeNumber of game.completedHoleNumbers; track holeNumber) {
+                    <tr>
+                        <th scope="row">Hole {{ holeNumber + 1 }}</th>@for (player of game.players; track player.id) {
+                        <td>{{ player.scores[holeNumber] || '-' }}</td>
+                    }</tr>
+                }
+            </tbody>
+            <tfoot>
+            <tr>
+                <th scope="row">TOTAL</th>@for (player of game.players; track player.id) {
+                <td>{{ game.total(player) }}</td>
+            }</tr>
+            </tfoot>
+        </table>
+    </div>
+    <div class="results-footer"><span>Lowest total wins. Nice playing, everyone!</span><span>Scores saved for this session</span>
+    </div>
 </div>
-<button class="primary-button new-game-button" type="button" (click)="game.newGame()"><span aria-hidden="true">↻</span> Start a new game</button>
+<button class="primary-button new-game-button" type="button" (click)="game.newGame()"><span aria-hidden="true">↻</span>
+    Start a new game
+</button>

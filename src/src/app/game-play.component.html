@@ -1,10 +1,44 @@
-<div class="round-topline"><div class="step-label"><span class="step-dot">02</span> THE ROUND</div><button class="text-button" type="button" (click)="game.finishGame()">View results <span aria-hidden="true">↗</span></button></div>
-<div class="hole-title"><div><div class="hole-kicker">YOUR SCORECARD</div><h2>Hole <span>{{ game.hole + 1 }}</span></h2></div><div class="hole-progress">PLAY AS MANY HOLES AS YOU LIKE</div></div>
-<div class="panel score-panel"><div class="score-strip"><span>HOLE {{ game.hole + 1 }}</span><span>{{ game.players.length }} PLAYERS</span></div>
-  @for (player of game.players; track player.id; let i = $index) {
-    <div class="score-row"><div class="score-player"><span class="avatar" [class]="'avatar avatar-' + (i % 5)">{{ player.name.charAt(0).toUpperCase() }}</span><div><strong>{{ player.name }}</strong><span>Player {{ i + 1 }}</span></div></div><div class="score-controls"><button type="button" class="score-step" (click)="game.changeScore(player, -1)" [disabled]="game.scoreFor(player) <= 1" [attr.aria-label]="'Lower ' + player.name + ' score'">−</button><output class="score-value" [attr.aria-label]="player.name + ' score: ' + (game.scoreFor(player) || 'not entered')">{{ game.scoreFor(player) || '-' }}</output><button type="button" class="score-step" (click)="game.changeScore(player, 1)" [attr.aria-label]="'Raise ' + player.name + ' score'">+</button></div></div>
-  }
-  <div class="score-footer"><span>Tap <b>−</b> or <b>+</b> to adjust strokes</span><span>LOWER IS BETTER</span></div>
+<div class="round-topline">
+    <div class="step-label"><span class="step-dot">02</span> THE ROUND</div>
+    <button class="text-button" type="button" (click)="game.finishGame()">View results <span aria-hidden="true">↗</span>
+    </button>
 </div>
-<div class="round-actions"><button class="secondary-button" type="button" (click)="game.finishGame()"><span aria-hidden="true">▤</span> Finish round</button><button class="primary-button next-button" type="button" (click)="game.goToHole(1)">Next hole <span aria-hidden="true">→</span></button></div>
-@if (game.hole > 0) { <button class="back-link" type="button" (click)="game.goToHole(-1)">← Back to hole {{ game.hole }}</button> }
+<div class="hole-title">
+    <div>
+        <div class="hole-kicker">YOUR SCORECARD</div>
+        <h2>Hole <span>{{ game.hole + 1 }}</span></h2></div>
+    <div class="hole-progress">PLAY AS MANY HOLES AS YOU LIKE</div>
+</div>
+<div class="panel score-panel">
+    <div class="score-strip"><span>HOLE {{ game.hole + 1 }}</span><span>{{ game.players.length }} PLAYERS</span></div>
+    @for (player of game.players; track player.id; let i = $index) {
+        <div class="score-row">
+            <div class="score-player"><span class="avatar"
+                                            [class]="'avatar avatar-' + (i % 5)">{{ player.name.charAt(0).toUpperCase() }}</span>
+                <div><strong>{{ player.name }}</strong><span>Player {{ i + 1 }}</span></div>
+            </div>
+            <div class="score-controls">
+                <button type="button" class="score-step" (click)="game.changeScore(player, -1)"
+                        [disabled]="game.scoreFor(player) <= 1" [attr.aria-label]="'Lower ' + player.name + ' score'">−
+                </button>
+                <output class="score-value"
+                        [attr.aria-label]="player.name + ' score: ' + (game.scoreFor(player) || 'not entered')">{{ game.scoreFor(player) || '-' }}
+                </output>
+                <button type="button" class="score-step" (click)="game.changeScore(player, 1)"
+                        [attr.aria-label]="'Raise ' + player.name + ' score'">+
+                </button>
+            </div>
+        </div>
+    }
+    <div class="score-footer"><span>Tap <b>−</b> or <b>+</b> to adjust strokes</span><span>LOWER IS BETTER</span></div>
+</div>
+<div class="round-actions">
+    <button class="secondary-button" type="button" (click)="game.finishGame()"><span aria-hidden="true">▤</span> Finish
+        round
+    </button>
+    <button class="primary-button next-button" type="button" (click)="game.goToHole(1)">Next hole <span
+            aria-hidden="true">→</span></button>
+</div>
+@if (game.hole > 0) {
+    <button class="back-link" type="button" (click)="game.goToHole(-1)">← Back to hole {{ game.hole }}</button>
+}
