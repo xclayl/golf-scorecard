@@ -1,0 +1,121 @@
+import { Injectable } from '@angular/core';
+
+export interface Player {
+  id: number;
+  name: string;
+  scores: number[];
+}
+
+interface SavedGame {
+  screen: 'setup' | 'play' | 'results';
+  players: Player[];
+  hole: number;
+}
+
+const STORAGE_KEY = 'greenway-mini-golf-game';
+
+@Injectable({ providedIn: 'root' })
+export class GameService {
+  screen: SavedGame['screen'] = 'setup';
+  players: Player[] = [this.newPlayer(1), this.newPlayer(2)];
+  hole = 0;
+  nextId = 3;
+
+  constructor() {
+    this.restoreGame();
+  }
+
+  get completedHoles(): number {
+    return this.screen === 'results' ? Math.max(this.hole + 1, ...this.players.map(player => player.scores.length)) : this.hole;
+  }
+  get completedHoleNumbers(): number[] { return Array.from({ length: this.completedHoles }, (_, index) => index); }
+  get canStartGame(): boolean { return this.players.some(player => player.name.trim().length > 0); }
+  get sortedPlayers(): Player[] {
+    return [...this.players].sort((a, b) => this.total(a) - this.total(b));
+  }
+
+  addPlayer(): void {
+    if (this.players.length >= 8) return;
+    this.players = [...this.players, this.newPlayer(this.nextId++)];
+    this.saveGame();
+  }
+
+  removePlayer(id: number): void {
+    if (this.players.length <= 1) return;
+    this.players = this.players.filter(player => player.id !== id);
+    this.saveGame();
+  }
+
+  startGame(): void {
+    const cleaned = this.players.map(player => ({ ...player, name: player.name.trim() }))
+      .filter(player => player.name.length > 0);
+    if (!cleaned.length) return;
+    this.players = cleaned.map(player => ({ ...player, scores: [0] }));
+    this.hole = 0;
+    this.screen = 'play';
+    this.saveGame();
+  }
+
+  changeScore(player: Player, amount: number): void {
+    const score = this.scoreFor(player);
+    player.scores[this.hole] = Math.max(1, score + amount);
+    this.saveGame();
+  }
+
+  scoreFor(player: Player): number {
+    return player.scores[this.hole] ?? 0;
+  }
+
+  goToHole(offset: number): void {
+    this.hole = Math.max(0, this.hole + offset);
+    if (offset > 0) this.players.forEach(player => player.scores[this.hole] = 0);
+    this.saveGame();
+  }
+
+  finishGame(): void {
+    this.screen = 'results';
+    this.saveGame();
+  }
+
+  total(player: Player): number {
+    return player.scores.slice(0, this.completedHoles).reduce((sum, score) => sum + (score || 0), 0);
+  }
+
+  newGame(): void {
+    this.screen = 'setup';
+    this.hole = 0;
+    this.players = [this.newPlayer(this.nextId++), this.newPlayer(this.nextId++)];
+    this.saveGame();
+  }
+
+  saveGame(): void {
+    try {
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ screen: this.screen, players: this.players, hole: this.hole }));
+    } catch { /* Storage may be unavailable in private browsing. */ }
+  }
+
+  private newPlayer(id: number): Player { return { id, name: '', scores: [] }; }
+
+  private restoreGame(): void {
+    try {
+      const raw = sessionStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw) as SavedGame;
+      if (!['setup', 'play', 'results'].includes(saved.screen) || !Array.isArray(saved.players) || saved.players.length < 1 || saved.players.length > 8) return;
+      this.screen = saved.screen;
+      const restoredHole = Number.isFinite(saved.hole) ? Math.max(0, Math.floor(saved.hole)) : 0;
+      const savedScores = saved.players.map(player => Array.isArray(player.scores) ? player.scores : []);
+      const holeCount = Math.max(restoredHole + 1, ...savedScores.map(scores => scores.length));
+      this.players = saved.players.map((player, index) => ({
+        id: Number.isFinite(player.id) ? player.id : index + 1,
+        name: typeof player.name === 'string' ? player.name : '',
+        scores: Array.from({ length: holeCount }, (_, hole) => {
+          const score = Number(savedScores[index][hole]);
+          return Number.isFinite(score) && score >= 0 ? Math.floor(score) : 0;
+        })
+      }));
+      this.hole = Math.min(holeCount - 1, restoredHole);
+      this.nextId = Math.max(0, ...this.players.map(player => player.id)) + 1;
+    } catch { /* Ignore invalid or unavailable saved state. */ }
+  }
+}
