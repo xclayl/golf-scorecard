@@ -26,7 +26,10 @@ export class GameService {
   }
 
   get completedHoles(): number {
-    return this.screen === 'results' ? Math.max(this.hole + 1, ...this.players.map(player => player.scores.length)) : this.hole;
+    if (this.screen !== 'results') return this.hole;
+    const holeCount = Math.max(this.hole + 1, ...this.players.map(player => player.scores.length));
+    const lastHole = holeCount - 1;
+    return this.players.every(player => (player.scores[lastHole] ?? 0) === 0) ? lastHole : holeCount;
   }
   get completedHoleNumbers(): number[] { return Array.from({ length: this.completedHoles }, (_, index) => index); }
   get canStartGame(): boolean { return this.players.some(player => player.name.trim().length > 0); }
