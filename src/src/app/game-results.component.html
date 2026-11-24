@@ -32,6 +32,9 @@
     <div class="results-footer"><span>Lowest total wins. Nice playing, everyone!</span><span>Scores saved for this session</span>
     </div>
 </div>
-<button class="primary-button new-game-button" type="button" (click)="game.newGame()"><span aria-hidden="true">↻</span>
-    Start a new game
-</button>
+<div class="round-actions results-actions">
+    <button class="secondary-button" type="button" (click)="game.returnToPlay()"><span aria-hidden="true">←</span> Back to enter scores</button>
+    <button class="primary-button new-game-button" type="button" (click)="game.newGame()"><span aria-hidden="true">↻</span>
+        Start a new game
+    </button>
+</div>

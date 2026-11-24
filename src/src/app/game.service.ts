@@ -82,6 +82,11 @@ export class GameService {
     this.saveGame();
   }
 
+  returnToPlay(): void {
+    this.screen = 'play';
+    this.saveGame();
+  }
+
   total(player: Player): number {
     return player.scores.slice(0, this.completedHoles).reduce((sum, score) => sum + (score || 0), 0);
   }
