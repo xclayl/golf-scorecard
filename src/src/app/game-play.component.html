@@ -36,7 +36,7 @@
     <button class="secondary-button" type="button" (click)="game.finishGame()"><span aria-hidden="true">▤</span> Finish
         round
     </button>
-    <button class="primary-button next-button" type="button" (click)="game.goToHole(1)">Next hole <span
+    <button class="primary-button next-button" type="button" (click)="game.goToHole(1)" [disabled]="!game.canAdvance">Next hole <span
             aria-hidden="true">→</span></button>
 </div>
 @if (game.hole > 0) {

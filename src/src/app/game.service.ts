@@ -30,6 +30,7 @@ export class GameService {
   }
   get completedHoleNumbers(): number[] { return Array.from({ length: this.completedHoles }, (_, index) => index); }
   get canStartGame(): boolean { return this.players.some(player => player.name.trim().length > 0); }
+  get canAdvance(): boolean { return this.players.every(player => this.scoreFor(player) > 0); }
   get sortedPlayers(): Player[] {
     return [...this.players].sort((a, b) => this.total(a) - this.total(b));
   }
@@ -67,6 +68,7 @@ export class GameService {
   }
 
   goToHole(offset: number): void {
+    if (offset > 0 && !this.canAdvance) return;
     this.hole = Math.max(0, this.hole + offset);
     if (offset > 0) this.players.forEach(player => player.scores[this.hole] = 0);
     this.saveGame();
