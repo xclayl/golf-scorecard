@@ -19,7 +19,7 @@
             </div>
             <div class="score-controls">
                 <button type="button" class="score-step" (click)="game.changeScore(player, -1)"
-                        [disabled]="game.scoreFor(player) <= 1" [attr.aria-label]="'Lower ' + player.name + ' score'">−
+                        [disabled]="game.scoreFor(player) <= 0" [attr.aria-label]="'Lower ' + player.name + ' score'">−
                 </button>
                 <output class="score-value"
                         [attr.aria-label]="player.name + ' score: ' + (game.scoreFor(player) || 'not entered')">{{ game.scoreFor(player) || '-' }}

@@ -81,7 +81,7 @@ export class GameService {
 
   changeScore(player: Player, amount: number): void {
     const score = this.scoreFor(player);
-    player.scores[this.hole] = Math.max(1, score + amount);
+    player.scores[this.hole] = Math.max(0, score + amount);
     this.saveGame();
   }
 
