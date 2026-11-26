@@ -37,6 +37,25 @@ export class GameService {
   get sortedPlayers(): Player[] {
     return [...this.players].sort((a, b) => this.total(a) - this.total(b));
   }
+  get puttingOrder(): Player[] {
+    const order = [...this.players];
+    for (let hole = 0; hole < this.hole; hole++) {
+      const previousOrder = new Map(order.map((player, index) => [player.id, index]));
+      order.sort((a, b) => {
+        const scoreDifference = (a.scores[hole] ?? 0) - (b.scores[hole] ?? 0);
+        return scoreDifference || previousOrder.get(a.id)! - previousOrder.get(b.id)!;
+      });
+    }
+    return order;
+  }
+
+  puttingTurn(player: Player): string {
+    const position = this.puttingOrder.findIndex(candidate => candidate.id === player.id) + 1;
+    const lastTwoDigits = position % 100;
+    const suffix = lastTwoDigits >= 11 && lastTwoDigits <= 13 ? 'th' :
+      position % 10 === 1 ? 'st' : position % 10 === 2 ? 'nd' : position % 10 === 3 ? 'rd' : 'th';
+    return `${position}${suffix}`;
+  }
 
   addPlayer(): void {
     if (this.players.length >= 8) return;
