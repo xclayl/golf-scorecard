@@ -92,7 +92,6 @@ export class GameService {
   goToHole(offset: number): void {
     if (offset > 0 && !this.canAdvance) return;
     this.hole = Math.max(0, this.hole + offset);
-    if (offset > 0) this.players.forEach(player => player.scores[this.hole] = 0);
     this.saveGame();
   }
 
