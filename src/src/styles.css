@@ -733,13 +733,16 @@ button, input {
 
 .app-footer {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
     padding: 27px 7px 4px;
     color: #a1aaa4;
-    font-size: 8px
+    font-size: 10px;
+    text-align: center
 }
 
-.app-footer span:last-child {
+.app-footer a {
     color: #879e87
 }
 
@@ -876,9 +879,6 @@ button, input {
         padding: 5px 6px
     }
 
-    .app-footer {
-        font-size: 7px
-    }
 }
 
 
