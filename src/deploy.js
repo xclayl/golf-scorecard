@@ -2,6 +2,8 @@ const { spawnSync } = require("node:child_process");
 const path = require("node:path");
 
 const projectRoot = __dirname;
+const storageAccountName = "scorecardsidekick";
+const subscriptionId = "ab21f726-3b6e-4801-86b5-44377fa884e4";
 
 function run(command, args) {
   const result = spawnSync(command, args, {
@@ -23,7 +25,7 @@ run(process.platform === "win32" ? "npm.cmd" : "npm", [
   "run",
   "build",
   "--",
-  "--base-href=/mini-golf/",
+  "--base-href=/",
 ]);
 
 run("az", [
@@ -34,14 +36,12 @@ run("az", [
   path.join(projectRoot, "dist/mini-golf-scorecard/browser"),
   "--destination",
   "$web",
-  "--destination-path",
-  "mini-golf",
   "--account-name",
-  "claysite",
+  storageAccountName,
   "--auth-mode",
   "login",
   "--subscription",
-  "ab21f726-3b6e-4801-86b5-44377fa884e4",
+  subscriptionId,
   "--overwrite",
   "true",
   "--content-cache-control",
@@ -58,13 +58,13 @@ run("az", [
   "--file",
   path.join(projectRoot, "dist/mini-golf-scorecard/browser/index.html"),
   "--name",
-  "mini-golf/index.html",
+  "index.html",
   "--account-name",
-  "claysite",
+  storageAccountName,
   "--auth-mode",
   "login",
   "--subscription",
-  "ab21f726-3b6e-4801-86b5-44377fa884e4",
+  subscriptionId,
   "--overwrite",
   "true",
   "--content-cache-control",
