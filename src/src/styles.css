@@ -588,6 +588,10 @@ button, input {
     margin-top: 17px
 }
 
+.round-actions.single-action {
+    grid-template-columns: 1fr
+}
+
 .secondary-button {
     color: #31483a;
     background: #fff;

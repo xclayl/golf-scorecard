@@ -13,12 +13,14 @@ interface SavedGame {
 }
 
 const STORAGE_KEY = 'greenway-mini-golf-game';
+const HOLE_LIMIT = 18;
 
 @Injectable({ providedIn: 'root' })
 export class GameService {
   screen: SavedGame['screen'] = 'setup';
   players: Player[] = [this.newPlayer(1), this.newPlayer(2)];
   hole = 0;
+  readonly holeLimit = HOLE_LIMIT;
   nextId = 3;
 
   constructor() {
@@ -33,7 +35,8 @@ export class GameService {
   }
   get completedHoleNumbers(): number[] { return Array.from({ length: this.completedHoles }, (_, index) => index); }
   get canStartGame(): boolean { return this.players.some(player => player.name.trim().length > 0); }
-  get canAdvance(): boolean { return this.players.every(player => this.scoreFor(player) > 0); }
+  get isLastHole(): boolean { return this.hole >= this.holeLimit - 1; }
+  get canAdvance(): boolean { return !this.isLastHole && this.players.every(player => this.scoreFor(player) > 0); }
   get sortedPlayers(): Player[] {
     return [...this.players].sort((a, b) => this.total(a) - this.total(b));
   }
@@ -91,7 +94,7 @@ export class GameService {
 
   goToHole(offset: number): void {
     if (offset > 0 && !this.canAdvance) return;
-    this.hole = Math.max(0, this.hole + offset);
+    this.hole = Math.min(this.holeLimit - 1, Math.max(0, this.hole + offset));
     this.saveGame();
   }
 
@@ -133,7 +136,7 @@ export class GameService {
       this.screen = saved.screen;
       const restoredHole = Number.isFinite(saved.hole) ? Math.max(0, Math.floor(saved.hole)) : 0;
       const savedScores = saved.players.map(player => Array.isArray(player.scores) ? player.scores : []);
-      const holeCount = Math.max(restoredHole + 1, ...savedScores.map(scores => scores.length));
+      const holeCount = Math.min(this.holeLimit, Math.max(restoredHole + 1, ...savedScores.map(scores => scores.length)));
       this.players = saved.players.map((player, index) => ({
         id: Number.isFinite(player.id) ? player.id : index + 1,
         name: typeof player.name === 'string' ? player.name : '',

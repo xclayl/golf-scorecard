@@ -24,10 +24,10 @@
     <button class="add-player" type="button" (click)="game.addPlayer()" [disabled]="game.players.length >= 8">
         <span>＋</span> Add another player
     </button>
-    <div class="course-note">
-        <div class="course-icon">⛳</div>
-        <div><strong>Play as many holes as you like.</strong><span>Finish your round whenever you're ready.</span></div>
-        <span class="course-meta">NO HOLE LIMIT</span></div>
+<!--    <div class="course-note">-->
+<!--        <div class="course-icon">⛳</div>-->
+<!--        <div><strong>Play up to {{ game.holeLimit }} holes.</strong><span>Finish your round whenever you're ready.</span></div>-->
+<!--        <span class="course-meta">{{ game.holeLimit }} HOLES</span></div>-->
     <button class="primary-button start-button" type="button" (click)="game.startGame()"
             [disabled]="!game.canStartGame">Start the game <span aria-hidden="true">→</span></button>
 </div>

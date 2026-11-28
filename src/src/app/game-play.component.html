@@ -7,7 +7,7 @@
     <div>
         <div class="hole-kicker">YOUR SCORECARD</div>
         <h2>Hole <span>{{ game.hole + 1 }}</span></h2></div>
-    <div class="hole-progress">PLAY AS MANY HOLES AS YOU LIKE</div>
+    <div class="hole-progress">HOLE {{ game.hole + 1 }} OF {{ game.holeLimit }}</div>
 </div>
 <div class="panel score-panel">
     <div class="score-strip"><span>HOLE {{ game.hole + 1 }}</span><span>{{ game.players.length }} PLAYERS</span></div>
@@ -33,12 +33,14 @@
     }
     <div class="score-footer"><span>Tap <b>−</b> or <b>+</b> to adjust strokes</span><span>LOWER IS BETTER</span></div>
 </div>
-<div class="round-actions">
-    <button class="secondary-button" type="button" (click)="game.finishGame()"><span aria-hidden="true">▤</span> Finish
-        Game
+<div class="round-actions" [class.single-action]="game.isLastHole">
+    <button class="secondary-button" type="button" (click)="game.finishGame()"><span aria-hidden="true">▤</span>
+        {{ game.isLastHole ? 'Finish Game' : 'View Totals' }}
     </button>
-    <button class="primary-button next-button" type="button" (click)="game.goToHole(1)" [disabled]="!game.canAdvance">Next hole <span
-            aria-hidden="true">→</span></button>
+    @if (!game.isLastHole) {
+        <button class="primary-button next-button" type="button" (click)="game.goToHole(1)" [disabled]="!game.canAdvance">Next hole <span
+                aria-hidden="true">→</span></button>
+    }
 </div>
 @if (game.hole > 0) {
     <button class="back-link" type="button" (click)="game.goToHole(-1)">← Back to hole {{ game.hole }}</button>
