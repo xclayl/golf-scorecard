@@ -38,6 +38,7 @@ export class GameService {
   get completedHoleNumbers(): number[] { return Array.from({ length: this.completedHoles }, (_, index) => index); }
   get canStartGame(): boolean { return this.players.some(player => player.name.trim().length > 0); }
   get isLastHole(): boolean { return this.hole >= this.holeLimit - 1; }
+  get canFinishGame(): boolean { return this.players.every(player => this.scoreFor(player) > 0); }
   get canAdvance(): boolean { return !this.isLastHole && this.players.every(player => this.scoreFor(player) > 0); }
   get sortedPlayers(): Player[] {
     return [...this.players].sort((a, b) => this.total(a) - this.total(b));

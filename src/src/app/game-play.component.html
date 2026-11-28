@@ -35,7 +35,7 @@
 </div>
 <div class="round-actions single-action">
     @if (game.isLastHole) {
-        <button class="secondary-button" type="button" (click)="game.finishGame()"><span aria-hidden="true">▤</span> Finish Game</button>
+        <button class="secondary-button" type="button" (click)="game.finishGame()" [disabled]="!game.canFinishGame"><span aria-hidden="true">▤</span> Finish Game</button>
     }
     @if (!game.isLastHole) {
         <button class="primary-button next-button" type="button" (click)="game.goToHole(1)" [disabled]="!game.canAdvance">Next hole <span
