@@ -61,7 +61,6 @@ export class GameService {
   }
 
   addPlayer(): void {
-    if (this.players.length >= 8) return;
     this.players = [...this.players, this.newPlayer(this.nextId++)];
     this.saveGame();
   }
@@ -132,7 +131,7 @@ export class GameService {
       const raw = sessionStorage.getItem(STORAGE_KEY);
       if (!raw) return;
       const saved = JSON.parse(raw) as SavedGame;
-      if (!['setup', 'play', 'results'].includes(saved.screen) || !Array.isArray(saved.players) || saved.players.length < 1 || saved.players.length > 8) return;
+      if (!['setup', 'play', 'results'].includes(saved.screen) || !Array.isArray(saved.players) || saved.players.length < 1) return;
       this.screen = saved.screen;
       const restoredHole = Number.isFinite(saved.hole) ? Math.max(0, Math.floor(saved.hole)) : 0;
       const savedScores = saved.players.map(player => Array.isArray(player.scores) ? player.scores : []);

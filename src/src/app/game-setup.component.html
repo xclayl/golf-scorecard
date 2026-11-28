@@ -5,7 +5,7 @@
 <div class="panel setup-panel">
     <div class="panel-heading">
         <div><h3>Your players</h3></div>
-        <span class="player-count">{{ game.players.length }} / 8</span></div>
+        <span class="player-count">{{ game.players.length }} players</span></div>
     <div class="player-list">
         @for (player of game.players; track player.id; let i = $index) {
             <div class="player-input-row"><span class="avatar"
@@ -21,7 +21,7 @@
             </div>
         }
     </div>
-    <button class="add-player" type="button" (click)="game.addPlayer()" [disabled]="game.players.length >= 8">
+    <button class="add-player" type="button" (click)="game.addPlayer()">
         <span>＋</span> Add another player
     </button>
 <!--    <div class="course-note">-->
