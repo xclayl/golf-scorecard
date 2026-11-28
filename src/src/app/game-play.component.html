@@ -1,6 +1,6 @@
 <div class="round-topline">
     <div class="step-label"><span class="step-dot">02</span> THE ROUND</div>
-    <button class="text-button" type="button" (click)="game.finishGame()">View results <span aria-hidden="true">↗</span>
+    <button class="text-button" type="button" (click)="game.finishGame()">View Totals <span aria-hidden="true">↗</span>
     </button>
 </div>
 <div class="hole-title">
@@ -33,10 +33,10 @@
     }
     <div class="score-footer"><span>Tap <b>−</b> or <b>+</b> to adjust strokes</span><span>LOWER IS BETTER</span></div>
 </div>
-<div class="round-actions" [class.single-action]="game.isLastHole">
-    <button class="secondary-button" type="button" (click)="game.finishGame()"><span aria-hidden="true">▤</span>
-        {{ game.isLastHole ? 'Finish Game' : 'View Totals' }}
-    </button>
+<div class="round-actions single-action">
+    @if (game.isLastHole) {
+        <button class="secondary-button" type="button" (click)="game.finishGame()"><span aria-hidden="true">▤</span> Finish Game</button>
+    }
     @if (!game.isLastHole) {
         <button class="primary-button next-button" type="button" (click)="game.goToHole(1)" [disabled]="!game.canAdvance">Next hole <span
                 aria-hidden="true">→</span></button>
