@@ -1,5 +1,4 @@
 <div class="round-topline">
-    <div class="step-label"><span class="step-dot">02</span> THE ROUND</div>
     <button class="text-button" type="button" (click)="game.viewTotals()">View Totals <span aria-hidden="true">↗</span>
     </button>
 </div>
@@ -10,7 +9,7 @@
     <div class="hole-progress">HOLE {{ game.hole + 1 }} OF {{ game.holeLimit }}</div>
 </div>
 <div class="panel score-panel">
-    <div class="score-strip"><span>HOLE {{ game.hole + 1 }}</span><span>{{ game.players.length }} PLAYERS</span></div>
+    <div class="score-strip"><span>HOLE {{ game.hole + 1 }}</span><span>STROKES</span></div>
     @for (player of game.players; track player.id; let i = $index) {
         <div class="score-row">
             <div class="score-player"><span class="avatar"

@@ -63,7 +63,7 @@ button, input {
     margin-right: 16px
 }
 
-.brand-copy .eyebrow, .step-label, .hole-kicker, .score-strip, .score-footer, .results-caption, .result-score span, .app-footer {
+.brand-copy .eyebrow, .hole-kicker, .score-strip, .score-footer, .results-caption, .result-score span, .app-footer {
     letter-spacing: .13em;
     font-size: 10px;
     font-weight: 700
@@ -93,24 +93,6 @@ button, input {
 
 .page-heading {
     padding: 29px 8px 21px
-}
-
-.step-label {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    color: #789082
-}
-
-.step-dot {
-    display: inline-grid;
-    place-items: center;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: #e5efe4;
-    color: var(--green);
-    font-size: 9px
 }
 
 .page-heading h2, .results-heading h2 {
@@ -354,7 +336,7 @@ button, input {
 
 .round-topline {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
     padding-top: 33px
 }
