@@ -63,7 +63,7 @@ button, input {
     margin-right: 16px
 }
 
-.brand-copy .eyebrow, .hole-kicker, .score-strip, .score-footer, .results-caption, .result-score span, .app-footer {
+.brand-copy .eyebrow, .score-strip, .score-footer, .results-caption, .result-score span, .app-footer {
     letter-spacing: .13em;
     font-size: 10px;
     font-weight: 700
@@ -334,13 +334,6 @@ button, input {
     font-size: 19px
 }
 
-.round-topline {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    padding-top: 33px
-}
-
 .text-button, .back-link {
     background: transparent;
     border: 0;
@@ -356,21 +349,16 @@ button, input {
 }
 
 .hole-title {
-    padding: 23px 4px 19px;
+    padding: 29px 4px 19px;
     display: flex;
     justify-content: space-between;
     align-items: end
 }
 
-.hole-kicker {
-    color: #89968f;
-    font-size: 9px
-}
-
 .hole-title h2 {
     font: 800 33px system-ui, sans-serif;
     letter-spacing: -1px;
-    margin: 3px 0 0
+    margin: 12px 0 0;
 }
 
 .hole-title h2 span {
@@ -382,31 +370,6 @@ button, input {
     color: #96a29b;
     margin-left: 6px;
     letter-spacing: 0
-}
-
-.hole-progress {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #78867d;
-    font-size: 11px;
-    font-weight: 700
-}
-
-.progress-track {
-    width: 91px;
-    height: 5px;
-    border-radius: 8px;
-    background: #e3e9e2;
-    overflow: hidden
-}
-
-.progress-track span {
-    height: 100%;
-    display: block;
-    background: #55a464;
-    border-radius: 8px;
-    transition: width .2s
 }
 
 .score-panel {
@@ -728,20 +691,12 @@ button, input {
         font-size: 8px
     }
 
-    .round-topline {
-        padding-top: 26px
-    }
-
     .hole-title {
-        padding-top: 19px
+        padding-top: 25px
     }
 
     .hole-title h2 {
         font-size: 29px
-    }
-
-    .progress-track {
-        width: 58px
     }
 
     .score-row {

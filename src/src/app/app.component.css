@@ -1,10 +1,4 @@
 @media (max-width: 600px) {
-  .hole-progress {
-    max-width: 130px;
-    text-align: right;
-    line-height: 1.5;
-  }
-
   .course-note {
     flex-wrap: wrap;
   }
