@@ -15,8 +15,8 @@
         <table class="scorecard-table">
             <thead>
             <tr>
-                <th scope="col">HOLE</th>@for (player of game.players; track player.id) {
-                <th scope="col">{{ player.name }}</th>
+                <th scope="col">HOLE</th>@for (player of game.players; track player.id; let i = $index) {
+                <th scope="col" [class]="'player-color-' + (i % 5)">{{ player.name }}</th>
             }</tr>
             </thead>
             <tbody>
@@ -29,8 +29,8 @@
             </tbody>
             <tfoot>
             <tr>
-                <th scope="row">TOTAL</th>@for (player of game.players; track player.id) {
-                <td>{{ game.total(player) }}</td>
+                <th scope="row">TOTAL</th>@for (player of game.players; track player.id; let i = $index) {
+                <td [class]="'player-color-' + (i % 5)">{{ game.total(player) }}</td>
             }</tr>
             </tfoot>
         </table>

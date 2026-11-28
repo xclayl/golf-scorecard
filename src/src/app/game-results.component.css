@@ -26,6 +26,12 @@
   text-transform: uppercase;
 }
 
+.scorecard-table thead .player-color-0 { color: #286346; }
+.scorecard-table thead .player-color-1 { color: #aa6a32; }
+.scorecard-table thead .player-color-2 { color: #5367a0; }
+.scorecard-table thead .player-color-3 { color: #9b5d82; }
+.scorecard-table thead .player-color-4 { color: #387f83; }
+
 .scorecard-table thead th:first-child,
 .scorecard-table tbody th,
 .scorecard-table tfoot th {
@@ -48,6 +54,12 @@
 .scorecard-table tfoot th {
   letter-spacing: .08em;
 }
+
+.scorecard-table tfoot .player-color-0 { color: #286346; }
+.scorecard-table tfoot .player-color-1 { color: #aa6a32; }
+.scorecard-table tfoot .player-color-2 { color: #5367a0; }
+.scorecard-table tfoot .player-color-3 { color: #9b5d82; }
+.scorecard-table tfoot .player-color-4 { color: #387f83; }
 
 @media (max-width: 600px) {
   .scorecard-table th,
