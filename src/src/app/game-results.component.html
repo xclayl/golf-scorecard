@@ -2,7 +2,11 @@
     <div class="step-label"><span class="step-dot">03</span> {{ game.gameFinished ? 'THE FINAL SCORE' : 'ROUND TOTALS' }}</div>
     @if (game.gameFinished) {
         <div class="trophy">🏆</div>
-        <h2>{{ game.sortedPlayers[0].name }} wins!</h2>
+        @if (isTie) {
+            <h2>It's a tie!</h2>
+        } @else {
+            <h2>{{ game.sortedPlayers[0].name }} wins!</h2>
+        }
         <p>What a round! Here's how everyone finished.</p>
     } @else {
         <h2>Round totals</h2>
@@ -35,7 +39,7 @@
             </tfoot>
         </table>
     </div>
-    <div class="results-footer"><span>{{ game.gameFinished ? 'Lowest total wins. Nice playing, everyone!' : 'Totals reflect scores entered so far.' }}</span><span>Scores saved for this session</span>
+    <div class="results-footer"><span>{{ game.gameFinished ? (isTie ? 'The lowest total is tied. Nice playing, everyone!' : 'Lowest total wins. Nice playing, everyone!') : 'Totals reflect scores entered so far.' }}</span><span>Scores saved for this session</span>
     </div>
 </div>
 <div class="round-actions results-actions">
