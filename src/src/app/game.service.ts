@@ -10,6 +10,7 @@ interface SavedGame {
   screen: 'setup' | 'play' | 'results';
   players: Player[];
   hole: number;
+  gameFinished?: boolean;
 }
 
 const STORAGE_KEY = 'greenway-mini-golf-game';
@@ -20,6 +21,7 @@ export class GameService {
   screen: SavedGame['screen'] = 'setup';
   players: Player[] = [this.newPlayer(1), this.newPlayer(2)];
   hole = 0;
+  gameFinished = false;
   readonly holeLimit = HOLE_LIMIT;
   nextId = 3;
 
@@ -77,6 +79,7 @@ export class GameService {
     if (!cleaned.length) return;
     this.players = cleaned.map(player => ({ ...player, scores: [0] }));
     this.hole = 0;
+    this.gameFinished = false;
     this.screen = 'play';
     this.saveGame();
   }
@@ -98,6 +101,13 @@ export class GameService {
   }
 
   finishGame(): void {
+    this.gameFinished = true;
+    this.screen = 'results';
+    this.saveGame();
+  }
+
+  viewTotals(): void {
+    this.gameFinished = false;
     this.screen = 'results';
     this.saveGame();
   }
@@ -114,13 +124,14 @@ export class GameService {
   newGame(): void {
     this.screen = 'setup';
     this.hole = 0;
+    this.gameFinished = false;
     this.players = [this.newPlayer(this.nextId++), this.newPlayer(this.nextId++)];
     this.saveGame();
   }
 
   saveGame(): void {
     try {
-      sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ screen: this.screen, players: this.players, hole: this.hole }));
+      sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ screen: this.screen, players: this.players, hole: this.hole, gameFinished: this.gameFinished }));
     } catch { /* Storage may be unavailable in private browsing. */ }
   }
 
@@ -133,6 +144,7 @@ export class GameService {
       const saved = JSON.parse(raw) as SavedGame;
       if (!['setup', 'play', 'results'].includes(saved.screen) || !Array.isArray(saved.players) || saved.players.length < 1) return;
       this.screen = saved.screen;
+      this.gameFinished = saved.gameFinished === true;
       const restoredHole = Number.isFinite(saved.hole) ? Math.max(0, Math.floor(saved.hole)) : 0;
       const savedScores = saved.players.map(player => Array.isArray(player.scores) ? player.scores : []);
       const holeCount = Math.min(this.holeLimit, Math.max(restoredHole + 1, ...savedScores.map(scores => scores.length)));

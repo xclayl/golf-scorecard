@@ -1,11 +1,17 @@
 <div class="results-heading">
-    <div class="step-label"><span class="step-dot">03</span> THE FINAL SCORE</div>
-    <div class="trophy">🏆</div>
-    <h2>{{ game.sortedPlayers[0].name }} wins!</h2>
-    <p>What a round! Here's how everyone finished.</p></div>
+    <div class="step-label"><span class="step-dot">03</span> {{ game.gameFinished ? 'THE FINAL SCORE' : 'ROUND TOTALS' }}</div>
+    @if (game.gameFinished) {
+        <div class="trophy">🏆</div>
+        <h2>{{ game.sortedPlayers[0].name }} wins!</h2>
+        <p>What a round! Here's how everyone finished.</p>
+    } @else {
+        <h2>Round totals</h2>
+        <p>Here are the totals so far.</p>
+    }
+</div>
 <div class="panel results-panel">
     <div class="results-caption"><span>HOLE-BY-HOLE SCORECARD</span><span>{{ game.completedHoles }} HOLES</span></div>
-    <div class="scorecard-scroll" role="region" aria-label="Final hole-by-hole scorecard" tabindex="0">
+    <div class="scorecard-scroll" role="region" aria-label="Hole-by-hole scorecard" tabindex="0">
         <table class="scorecard-table">
             <thead>
             <tr>
@@ -29,7 +35,7 @@
             </tfoot>
         </table>
     </div>
-    <div class="results-footer"><span>Lowest total wins. Nice playing, everyone!</span><span>Scores saved for this session</span>
+    <div class="results-footer"><span>{{ game.gameFinished ? 'Lowest total wins. Nice playing, everyone!' : 'Totals reflect scores entered so far.' }}</span><span>Scores saved for this session</span>
     </div>
 </div>
 <div class="round-actions results-actions">
