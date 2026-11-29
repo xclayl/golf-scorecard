@@ -1,3 +1,11 @@
+.sponsor-note {
+  margin: 0 8px 14px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+}
+
 .scorecard-scroll {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
