@@ -9,6 +9,10 @@
   <section class="content-wrap">
     @if (game.screen === 'setup') {
       <app-game-setup />
+      <section class="site-description" aria-labelledby="site-description-heading">
+        <h2 id="site-description-heading">Your mini-golf scorecard sidekick</h2>
+        <p>Scorecard Sidekick is a simple, high-quality scorecard for mini-golf, putt-putt, and adventure golf. Keep track of players and hole-by-hole scores while on vacation or enjoying a local outing. It’s a handy companion for travelers spending the day at a nearby putt-putt golf course.</p>
+      </section>
     }
 
     @if (game.screen === 'play') {

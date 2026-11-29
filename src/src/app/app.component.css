@@ -1,3 +1,21 @@
+.site-description {
+  margin: 30px 8px 0;
+  color: #53645a;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.site-description h2 {
+  margin: 0 0 8px;
+  color: #20372a;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.site-description p {
+  margin: 0;
+}
+
 @media (max-width: 600px) {
   .course-note {
     flex-wrap: wrap;

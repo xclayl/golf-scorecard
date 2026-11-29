@@ -1,5 +1,11 @@
-import { Component } from '@angular/core';
+import { AfterViewInit, Component } from '@angular/core';
 import { GameService } from './game.service';
+
+declare global {
+  interface Window {
+    adsbygoogle?: unknown[];
+  }
+}
 
 @Component({
   selector: 'app-game-results',
@@ -7,8 +13,12 @@ import { GameService } from './game.service';
   templateUrl: './game-results.component.html',
   styleUrl: './game-results.component.css'
 })
-export class GameResultsComponent {
+export class GameResultsComponent implements AfterViewInit {
   constructor(public game: GameService) {}
+
+  ngAfterViewInit(): void {
+    (window.adsbygoogle = window.adsbygoogle || []).push({});
+  }
 
   get isTie(): boolean {
     const players = this.game.sortedPlayers;
