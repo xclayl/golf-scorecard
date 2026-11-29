@@ -79,11 +79,6 @@ button, input {
     letter-spacing: -1.2px
 }
 
-.brand-copy h1 span {
-    font-weight: 500;
-    color: #d9ebc8
-}
-
 .content-wrap {
     max-width: 760px;
     margin: -24px auto 0;
